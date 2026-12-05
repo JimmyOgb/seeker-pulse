@@ -1,0 +1,27 @@
+name: Attach EAS APK to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v1.0.0
+      apk_url:
+        description: Direct EAS APK artifact URL
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  attach-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from EAS
+        run: curl -L --fail -o SeekerPulse-${{ inputs.tag }}.apk "${{ inputs.apk_url }}"
+
+      - name: Upload APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.tag }}" "SeekerPulse-${{ inputs.tag }}.apk" --repo "${{ github.repository }}" --clobber
