@@ -66,7 +66,8 @@ Solana traders on mobile jump between fragmented portfolio trackers, browser DEX
 
 ## Judge Quick-Test Guide (2-Minute Flow)
 
-1. **Install APK:** Download the `.apk` from [GitHub Releases](https://github.com/JimmyOgb/seeker-pulse/releases) onto a Seeker, Android phone, or Android emulator (with Solana Mobile Fake Wallet or Phantom).
+1. **Install APK & Wallet:** Download `SeekerPulse-v1.0.0.apk` from [GitHub Releases](https://github.com/JimmyOgb/seeker-pulse/releases) onto a Seeker, Android phone, or Android emulator.
+   - **Solana Mobile Mock MWA Wallet (Fake Wallet):** https://github.com/solana-mobile/mock-mwa-wallet (ideal for emulator or Devnet testing without a real wallet; Phantom or Solflare also work on physical Android devices).
 2. **Pulse Tab:**
    - Tap **Connect MWA** in the top bar (Devnet is active by default; toggle Devnet/Mainnet anytime).
    - View live CoinGecko portfolio valuation, 24h change, PnL, and the live **Popular on Solana** watchlist (`SOL`, `SKR`, `JUP`, `BONK`) with 24h sparklines.
